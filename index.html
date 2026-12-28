@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>瑞瑞 × 果果 · 两个人的聊天图册</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 纪念日暗号封缄锁屏页（仅在启用加密时展示） -->
+  <section class="lock-overlay" id="lockOverlay" hidden>
+    <div class="envelope-card" id="envelopeCard">
+      <header class="masthead lock-masthead">
+        <span class="masthead-left" id="lockPair">瑞瑞 × 果果</span>
+        <span class="masthead-right">私密纪念刊</span>
+      </header>
+      <div class="envelope-body">
+        <div class="wax-seal" id="lockMonogram">瑞 &amp; 果</div>
+        <h1 class="lock-title" id="lockTitle">写给果果的一封信</h1>
+        <p class="lock-subtitle" id="lockSubtitle">输入属于瑞瑞和果果的纪念日暗号，拆开这本聊天图册</p>
+        <form class="lock-form" id="lockForm" autocomplete="off">
+          <div class="lock-input-wrap">
+            <input
+              type="password"
+              id="lockInput"
+              class="lock-input"
+              placeholder="输入纪念日暗号"
+              inputmode="text"
+              aria-label="纪念日暗号"
+            />
+            <button type="button" class="lock-toggle" id="lockToggle" aria-label="显示或隐藏暗号">显示</button>
+          </div>
+          <button type="submit" class="btn btn-primary lock-submit" id="lockSubmit">拆开这封信</button>
+        </form>
+        <p class="lock-hint" id="lockHint"></p>
+        <p class="lock-error" id="lockError" role="alert"></p>
+      </div>
+      <footer class="lock-foot">内容已采用 AES-256-GCM 端到端加密 · 仅在你的浏览器本地解密</footer>
+    </div>
+  </section>
+
+  <!-- 右侧精致章节导航 -->
+  <nav class="page-dots" id="pageDots" aria-label="页面导航"></nav>
+
+  <!-- 全局悬浮 Tooltip -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip" hidden></div>
+
+  <main class="deck" id="deck">
+    <!-- P1 封面：从初见到并肩 -->
+    <section class="slide slide-cover" id="p1" data-index="0">
+      <div class="sheet">
+        <header class="masthead">
+          <span class="masthead-left" data-bind="pairNames">瑞瑞 × 果果</span>
+          <span class="masthead-right" data-bind="mastheadRight">两个人的聊天图册</span>
+        </header>
+
+        <div class="cover-body">
+          <div class="badge-pill" id="p1Kicker">瑞瑞 × 果果 · 专属纪念刊</div>
+          <h1 class="cover-title" id="p1Title">从初见到并肩</h1>
+          <p class="cover-subtitle" id="p1Subtitle"></p>
+
+          <div class="date-ribbon">
+            <span id="p1DateRange">2025.08.18 — 2026.12.27</span>
+            <span class="dot-sep">·</span>
+            <span id="p1SpanDays">共 497 天</span>
+          </div>
+
+          <div class="cover-stats-grid" id="p1StatsGrid">
+            <div class="stat-card stat-card-hero">
+              <div class="stat-label">累计消息</div>
+              <div class="stat-value" id="p1TotalMsgs">—</div>
+              <div class="stat-sub" id="p1DailyAvg">平均每天 — 条</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">累计字数</div>
+              <div class="stat-value" id="p1TotalChars">—</div>
+              <div class="stat-sub" id="p1Novels">约合 — 本小说</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">陪伴天数</div>
+              <div class="stat-value" id="p1ChattedDays">—</div>
+              <div class="stat-sub" id="p1MediaSummary">图片 · 语音 · 表情包</div>
+            </div>
+          </div>
+
+          <div class="ratio-card">
+            <div class="ratio-head">
+              <span class="legend-boy"><i class="swatch boy"></i><b id="p1BoyLabel">瑞瑞</b> <em id="p1BoyPct">—</em></span>
+              <span class="legend-girl"><em id="p1GirlPct">—</em> <b id="p1GirlLabel">果果</b><i class="swatch girl"></i></span>
+            </div>
+            <div class="ratio-bar">
+              <div class="ratio-seg boy" id="p1BoyBar"></div>
+              <div class="ratio-seg girl" id="p1GirlBar"></div>
+            </div>
+            <div class="ratio-foot" id="p1RatioDetail"></div>
+          </div>
+
+          <blockquote class="editorial-quote" id="p1Quote"></blockquote>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="page-no">01 / 09</span>
+        </footer>
+        <button class="scroll-hint" data-next="1" aria-label="下滑下一页">
+          <span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- P2 每日聊天痕迹（自定义跨度日历热力图） -->
+    <section class="slide" id="p2" data-index="1">
+      <div class="sheet">
+        <header class="masthead">
+          <span class="masthead-left" data-bind="pairNames">瑞瑞 × 果果</span>
+          <span class="masthead-right" data-bind="mastheadRight">两个人的聊天图册</span>
+        </header>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="p2Title">每日聊天痕迹</h2>
+            <p class="section-subtitle" id="p2Subtitle"></p>
+          </div>
+          <div class="year-tabs" id="p2YearTabs"></div>
+        </div>
+
+        <div class="p2-body">
+          <div class="paper-panel">
+            <div class="panel-cap">
+              <span id="p2YearHeading">—</span>
+              <span class="cap-accent" id="p2YearStat">—</span>
+            </div>
+            <div class="heatmap-scroll" id="p2Heatmap"></div>
+            <div class="heatmap-legend">
+              <span>安静</span>
+              <i class="hm-lvl-0"></i>
+              <i class="hm-lvl-1"></i>
+              <i class="hm-lvl-2"></i>
+              <i class="hm-lvl-3"></i>
+              <i class="hm-lvl-4"></i>
+              <span>热聊</span>
+              <span class="legend-note" id="p2SelectedDay">悬停或点击格子查看当天记录</span>
+            </div>
+          </div>
+
+          <div class="trio-cards">
+            <div class="mini-note-card tint-plum">
+              <div class="mini-tag">话痨巅峰日</div>
+              <div class="mini-main" id="p2PeakDay">—</div>
+              <div class="mini-sub" id="p2PeakDayCount">—</div>
+            </div>
+            <div class="mini-note-card tint-sage">
+              <div class="mini-tag">最长连续聊天</div>
+              <div class="mini-main" id="p2Streak">—</div>
+              <div class="mini-sub" id="p2StreakRange">—</div>
+            </div>
+            <div class="mini-note-card tint-amber">
+              <div class="mini-tag">最热闹的月份</div>
+              <div class="mini-main" id="p2PeakMonth">—</div>
+              <div class="mini-sub" id="p2PeakMonthCount">—</div>
+            </div>
+          </div>
+
+          <div class="peak-story-card">
+            <div class="peak-story-head">
+              <span class="peak-story-tag">✦ 巅峰日记忆</span>
+              <span class="peak-story-words" id="p2PeakWords"></span>
+            </div>
+            <p class="peak-story-text" id="p2PeakStory"></p>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="page-no">02 / 09</span>
+        </footer>
+        <button class="scroll-hint" data-next="2" aria-label="下滑下一页"><span></span></button>
+      </div>
+    </section>
+
+    <!-- P3 我们的同频时刻（24小时 × 星期分析） -->
+    <section class="slide" id="p3" data-index="2">
+      <div class="sheet">
+        <header class="masthead">
+          <span class="masthead-left" data-bind="pairNames">瑞瑞 × 果果</span>
+          <span class="masthead-right" data-bind="mastheadRight">两个人的聊天图册</span>
+        </header>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="p3Title">我们的同频时刻</h2>
+            <p class="section-subtitle" id="p3Subtitle"></p>
+          </div>
+          <div class="persona-badge">
+            <span class="persona-prefix" id="p3PersonaPrefix">节律画像</span>
+            <strong id="p3Persona">深夜树洞搭子</strong>
+          </div>
+        </div>
+
+        <div class="paper-panel">
+          <div class="panel-cap">
+            <span>24 小时活跃分布</span>
+            <span class="cap-accent" id="p3PeakWindow">巅峰时段 —</span>
+          </div>
+          <div id="p3HourlyCurve" class="svg-box curve-box"></div>
+        </div>
+
+        <div class="paper-panel panel-compact">
+          <div class="panel-cap">
+            <span>星期 × 小时热力矩阵</span>
+            <span class="cap-muted">颜色越深越热烈</span>
+          </div>
+          <div id="p3WeekMatrix" class="svg-box matrix-box"></div>
+        </div>
+
+        <div class="goodnight-ticket" id="p3GoodnightCard">
+          <div class="ticket-left">
+            <div class="ticket-tag">最晚的一句晚安</div>
+            <div class="ticket-time" id="p3GnTime">—</div>
+            <div class="ticket-date" id="p3GnDate">—</div>
+          </div>
+          <div class="ticket-right">
+            <div class="ticket-quote" id="p3GnQuote">—</div>
+            <div class="ticket-note" id="p3GnNote"></div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="page-no">03 / 09</span>
+        </footer>
+        <button class="scroll-hint" data-next="3" aria-label="下滑下一页"><span></span></button>
+      </div>
+    </section>
+
+    <!-- P4 换对方接话时，隔了多久（回复速度深度页） -->
+    <section class="slide" id="p4" data-index="3">
+      <div class="sheet">
+        <header class="masthead">
+          <span class="masthead-left" data-bind="pairNames">瑞瑞 × 果果</span>
+          <span class="masthead-right" data-bind="mastheadRight">两个人的聊天图册</span>
+        </header>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="p4Title">换对方接话时，隔了多久</h2>
+            <p class="section-subtitle" id="p4Subtitle"></p>
+          </div>
+          <div class="legend-inline">
+            <span><i class="swatch boy"></i><em id="p4LegendBoy">瑞瑞 → 果果</em></span>
+            <span><i class="swatch girl"></i><em id="p4LegendGirl">果果 → 瑞瑞</em></span>
+          </div>
+        </div>
+
+        <div class="kpi-pair">
+          <div class="kpi-pill boy-pill">
+            <div class="kpi-who" id="p4BoyWho">瑞瑞接果果的话</div>
+            <div class="kpi-nums">
+              <strong id="p4Boy5m">—</strong>
+              <span id="p4BoyMeta">5 分钟内接话 · 中位 — 秒</span>
+            </div>
+          </div>
+          <div class="kpi-pill girl-pill">
+            <div class="kpi-who" id="p4GirlWho">果果接瑞瑞的话</div>
+            <div class="kpi-nums">
+              <strong id="p4Girl5m">—</strong>
+              <span id="p4GirlMeta">5 分钟内接话 · 中位 — 秒</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-panel panel-compact">
+          <div class="panel-cap">
+            <span>接话间隔分布</span>
+            <span class="cap-muted">占该方向回复样本的比例</span>
+          </div>
+          <div id="p4BucketChart" class="svg-box bucket-box"></div>
+        </div>
+
+        <div class="paper-panel panel-compact">
+          <div class="panel-cap">
+            <span>消息构成与发出后 5 分钟内收到回音</span>
+            <span class="cap-muted">略去最后 5 分钟内发出的消息</span>
+          </div>
+          <div id="p4TypeChart" class="svg-box type-box"></div>
+        </div>
+
+        <p class="story-strip" id="p4Quote"></p>
+
+        <footer class="slide-foot">
+          <span class="page-no">04 / 09</span>
+        </footer>
+        <button class="scroll-hint" data-next="4" aria-label="下滑下一页"><span></span></button>
+      </div>
+    </section>
+
+    <!-- P5 每月的心动曲线（双方积极程度 + AI 情感温度） -->
+    <section class="slide" id="p5" data-index="4">
+      <div class="sheet">
+        <header class="masthead">
+          <span class="masthead-left" data-bind="pairNames">瑞瑞 × 果果</span>
+          <span class="masthead-right" data-bind="mastheadRight">两个人的聊天图册</span>
+        </header>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="p5Title">每月的心动曲线</h2>
+            <p class="section-subtitle" id="p5Subtitle"></p>
+          </div>
+          <div class="legend-inline">
+            <span><i class="swatch boy"></i>瑞瑞消息</span>
+            <span><i class="swatch girl"></i>果果消息</span>
+            <span><i class="swatch-line"></i>情感温度</span>
+          </div>
+        </div>
+
+        <div class="paper-panel">
+          <div class="monthly-scroll" id="p5MonthlyChart"></div>
+          <div class="panel-tip">点击图表中的任意月份柱体或圆点，翻开当月回忆卡片。</div>
+        </div>
+
+        <article class="memory-card" id="p5MemoryCard">
+          <div class="memory-head">
+            <span class="memory-month" id="p5MemMonth">—</span>
+            <span class="memory-mood" id="p5MemMood">—</span>
+            <span class="memory-score" id="p5MemScore">温度 —</span>
+          </div>
+          <h3 class="memory-title" id="p5MemTitle">—</h3>
+          <p class="memory-summary" id="p5MemSummary">—</p>
+          <div class="memory-meta">
+            <span id="p5MemInit">主动开话题：—</span>
+            <span id="p5MemQuote" class="memory-quote"></span>
+          </div>
+        </article>
+
+        <footer class="slide-foot">
+          <span class="page-no">05 / 09</span>
+        </footer>
+        <button class="scroll-hint" data-next="5" aria-label="下滑下一页"><span></span></button>
+      </div>
+    </section>
+
+    <!-- P6 这一程的主题词云 -->
+    <section class="slide" id="p6" data-index="5">
+      <div class="sheet">
+        <header class="masthead">
+          <span class="masthead-left" data-bind="pairNames">瑞瑞 × 果果</span>
+          <span class="masthead-right" data-bind="mastheadRight">两个人的聊天图册</span>
+        </header>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="p6Title">这一程的主题词云</h2>
+            <p class="section-subtitle" id="p6Subtitle"></p>
+          </div>
+        </div>
+
+        <div class="paper-panel wc-panel">
+          <div id="p6WordCloud" class="wc-stage"></div>
+          <div class="theme-filters" id="p6ThemeFilters"></div>
+        </div>
+
+        <div class="laugh-card">
+          <div class="laugh-icon">☺</div>
+          <div class="laugh-main">
+            <div class="laugh-num">这段时光里，我们互相逗笑了 <strong id="p6LaughTotal">—</strong> 次</div>
+            <div class="laugh-sub" id="p6LaughSplit">瑞瑞 — 次 · 果果 — 次</div>
+          </div>
+          <div class="laugh-cap" id="p6LaughCaption"></div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="page-no">06 / 09</span>
+        </footer>
+        <button class="scroll-hint" data-next="6" aria-label="下滑下一页"><span></span></button>
+      </div>
+    </section>
+
+    <!-- P7 彼此的专属口头禅（Top 10 PK） -->
+    <section class="slide" id="p7" data-index="6">
+      <div class="sheet">
+        <header class="masthead">
+          <span class="masthead-left" data-bind="pairNames">瑞瑞 × 果果</span>
+          <span class="masthead-right" data-bind="mastheadRight">两个人的聊天图册</span>
+        </header>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="p7Title">彼此的专属口头禅</h2>
+            <p class="section-subtitle" id="p7Subtitle"></p>
+          </div>
+        </div>
+
+        <div class="pk-grid">
+          <div class="pk-col pk-boy">
+            <div class="pk-head">
+              <span class="pk-name" id="p7BoyName">瑞瑞 · TOP 10</span>
+              <span class="pk-desc" id="p7BoyDesc"></span>
+            </div>
+            <ol class="pk-list" id="p7BoyList"></ol>
+          </div>
+
+          <div class="pk-col pk-girl">
+            <div class="pk-head">
+              <span class="pk-name" id="p7GirlName">果果 · TOP 10</span>
+              <span class="pk-desc" id="p7GirlDesc"></span>
+            </div>
+            <ol class="pk-list" id="p7GirlList"></ol>
+          </div>
+        </div>
+
+        <div class="pk-summary-bar" id="p7Summary"></div>
+
+        <footer class="slide-foot">
+          <span class="page-no">07 / 09</span>
+        </footer>
+        <button class="scroll-hint" data-next="7" aria-label="下滑下一页"><span></span></button>
+      </div>
+    </section>
+
+    <!-- P8 爱意与仪式感计数器 -->
+    <section class="slide" id="p8" data-index="7">
+      <div class="sheet">
+        <header class="masthead">
+          <span class="masthead-left" data-bind="pairNames">瑞瑞 × 果果</span>
+          <span class="masthead-right" data-bind="mastheadRight">两个人的聊天图册</span>
+        </header>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="p8Title">爱意与仪式感计数器</h2>
+            <p class="section-subtitle" id="p8Subtitle"></p>
+          </div>
+        </div>
+
+        <!-- 复古邮票墙：想你、晚安、早安、午安、喜欢/爱你、宝宝、果果、瑞瑞 -->
+        <div class="stamp-grid" id="p8StampGrid"></div>
+
+        <!-- 彩蛋条：表情包 / 语音分钟 / 拍一拍 / 撤回 -->
+        <div class="extras-bar" id="p8ExtrasBar"></div>
+
+        <!-- 真实微信小气泡摘录（借鉴 example/168） -->
+        <div class="bubble-showcase">
+          <div class="bubble-cap" id="p8BubblesCaption"></div>
+          <div class="bubble-cols">
+            <div class="bubble-col" id="p8GirlBubbles"></div>
+            <div class="bubble-col bubble-col-right" id="p8BoyBubbles"></div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="page-no">08 / 09</span>
+        </footer>
+        <button class="scroll-hint" data-next="8" aria-label="下滑下一页"><span></span></button>
+      </div>
+    </section>
+
+    <!-- P9 温柔落幕 -->
+    <section class="slide slide-ending" id="p9" data-index="8">
+      <div class="sheet">
+        <header class="masthead">
+          <span class="masthead-left" data-bind="pairNames">瑞瑞 × 果果</span>
+          <span class="masthead-right" data-bind="mastheadRight">两个人的聊天图册</span>
+        </header>
+
+        <div class="ending-body">
+          <div class="monogram">瑞 &amp; 果</div>
+          <h2 class="ending-title" id="p9Title">故事还在继续</h2>
+          <p class="ending-subtitle" id="p9Subtitle"></p>
+
+          <div class="ending-milestones" id="p9Milestones"></div>
+
+          <article class="letter-card">
+            <div class="letter-text" id="p9Letter"></div>
+            <div class="letter-sig" id="p9Signature"></div>
+          </article>
+
+          <div class="ending-actions">
+            <button class="btn btn-primary" id="btnBackTop">回到第一页重新翻阅</button>
+            <button class="btn btn-ghost" id="btnRelock" hidden>重新上锁</button>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="page-no">09 / 09</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/report_data.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
